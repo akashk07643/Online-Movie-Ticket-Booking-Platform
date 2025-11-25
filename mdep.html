@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cdeep.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">CineBook</h1>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search movies...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Now Showing</a></li>
+                    <li><a href="#">Coming Soon</a></li>
+                    <li><a href="#">My Bookings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="filters">
+            <div class="filter-group">
+                <label for="genre-filter">Filter by Genre:</label>
+                <select id="genre-filter">
+                    <option value="all">All Genres</option>
+                    <option value="action">Action</option>
+                    <option value="comedy">Comedy</option>
+                    <option value="drama">Drama</option>
+                    <option value="sci-fi">Sci-Fi</option>
+                    <option value="horror">Horror</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <button id="sort-rating">Sort by Rating</button>
+            </div>
+        </section>
+
+        <section class="movie-grid" id="movie-container">
+            <!-- Movie cards will be inserted here by JavaScript -->
+        </section>
+
+        <div class="loading-spinner" id="loading-spinner">
+            <div class="spinner"></div>
+        </div>
+    </main>
+
+    <!-- Seat Selection Modal -->
+    <div class="modal" id="seat-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-movie-title">Movie Title</h2>
+            <div class="theater-screen">SCREEN</div>
+            
+            <div class="theater-layout" id="theater-layout">
+                <!-- Seats will be inserted here by JavaScript -->
+            </div>
+            
+            <div class="booking-summary">
+                <div class="summary-details">
+                    <h3>Booking Summary</h3>
+                    <p>Selected Seats: <span id="selected-seats">None</span></p>
+                    <p>Total Price: $<span id="total-price">0</span></p>
+                </div>
+                <div class="booking-actions">
+                    <button id="undo-btn">Undo Last Selection</button>
+                    <button id="confirm-booking">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content confirmation-content">
+            <h2>Booking Confirmed!</h2>
+            <div id="ticket-details">
+                <!-- Ticket details will be inserted here -->
+            </div>
+            <button id="download-ticket">Download Ticket (PDF)</button>
+            <button id="close-confirmation">Close</button>
+        </div>
+    </div>
+
+    <script src="jsdeep.js"></script>
+</body>
+</html>
